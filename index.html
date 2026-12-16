@@ -27,9 +27,44 @@
       letter-spacing: -0.02em;
       text-align: center;
     }
+    .fork-me {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 170px;
+      height: 170px;
+      overflow: hidden;
+      z-index: 10;
+    }
+    .fork-me a {
+      position: absolute;
+      top: 55px;
+      right: -60px;
+      width: 260px;
+      padding: 7px 0;
+      transform: rotate(45deg);
+      background: #c0262d;
+      color: #fff;
+      font: 600 13px/1.2 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      letter-spacing: 0.02em;
+      text-align: center;
+      text-decoration: none;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+      border-top: 1px dashed rgba(255, 255, 255, 0.6);
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.6);
+      outline-offset: -4px;
+    }
+    .fork-me a:hover { background: #a11d23; }
   </style>
 </head>
 <body>
+  <div class="fork-me"><a id="fork-me" href="https://github.com/dmil/holiday-site/fork">Fork me on GitHub</a></div>
   <h1>my holiday site ☃️</h1>
+  <script>
+    // On <user>.github.io/<repo>/, fork this copy so forks of forks join the tree too.
+    const m = location.hostname.match(/^([^.]+)\.github\.io$/i);
+    const repo = location.pathname.split('/').filter(Boolean)[0];
+    if (m && repo) document.getElementById('fork-me').href = `https://github.com/${m[1]}/${repo}/fork`;
+  </script>
 </body>
 </html>
