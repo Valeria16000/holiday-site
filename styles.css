@@ -11,6 +11,74 @@ body {
   font-family: "Fraunces", Georgia, serif;
 }
 
+.skyline {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 72%;
+  z-index: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 1.2%;
+  padding: 0 1%;
+  pointer-events: none;
+}
+
+.building {
+  position: relative;
+  flex: 0 0 var(--width);
+  height: var(--height);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 7px, rgba(255, 255, 255, var(--windows)) 7px 10px),
+    repeating-linear-gradient(0deg, transparent 0 10px, rgba(255, 255, 255, 0.35) 10px 12px),
+    #183b2b;
+  border: 2px solid rgba(8, 40, 27, 0.8);
+  border-bottom: 0;
+  box-shadow: 0 -8px 18px rgba(0, 0, 0, 0.12);
+}
+
+.building::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 42%;
+  height: 18%;
+  transform: translateX(-50%);
+  background: #183b2b;
+  border: 2px solid rgba(8, 40, 27, 0.8);
+  border-bottom: 0;
+}
+
+.empire::before {
+  width: 24%;
+  height: 34%;
+  clip-path: polygon(35% 0, 65% 0, 65% 28%, 100% 28%, 100% 100%, 0 100%, 0 28%, 35% 28%);
+}
+
+.empire::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 132%;
+  width: 2px;
+  height: 55px;
+  transform: translateX(-50%);
+  background: #183b2b;
+}
+
+.chrysler {
+  clip-path: polygon(15% 8%, 28% 8%, 28% 0, 72% 0, 72% 8%, 85% 8%, 85% 100%, 15% 100%);
+}
+
+.chrysler::before {
+  width: 34%;
+  height: 28%;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  border: 0;
+}
+
 .snow {
   position: fixed;
   inset: 0;
