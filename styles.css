@@ -69,7 +69,7 @@ h1 {
   width: 260px;
   padding: 7px 0;
   transform: rotate(45deg);
-  background: #c0262d;
+  background: #0e0404;
   color: #fff;
   font: 600 13px/1.2 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   letter-spacing: 0.02em;
@@ -81,4 +81,4 @@ h1 {
   outline-offset: -4px;
 }
 
-.fork-me a:hover { background: #a11d23; }
+.fork-me a:hover { background: #000000; }
