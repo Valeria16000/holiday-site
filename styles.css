@@ -1,5 +1,5 @@
-:root { --bg: #2e8b57; --ink: #ffffff; }
-@media (prefers-color-scheme: dark) { :root { --bg: #2e8b57; --ink: #ffffff; } }
+:root { --bg: #0b1d3a; --ink: #ffffff; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0b1d3a; --ink: #ffffff; } }
 
 html, body { height: 100%; margin: 0; }
 
@@ -10,6 +10,32 @@ body {
   color: var(--ink);
   font-family: "Fraunces", Georgia, serif;
 }
+
+.christmas-lights {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  z-index: 4;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.light-cord,
+.bulb path {
+  fill: none;
+  stroke: #1b1720;
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.bulb rect { fill: #34313a; }
+.bulb ellipse { stroke: rgba(255, 255, 255, 0.55); stroke-width: 1.5; }
+.bulb.red ellipse { fill: #ff4058; filter: drop-shadow(0 0 7px #ff4058); }
+.bulb.gold ellipse { fill: #ffd34d; filter: drop-shadow(0 0 7px #ffd34d); }
+.bulb.blue ellipse { fill: #45c8ff; filter: drop-shadow(0 0 7px #45c8ff); }
+.bulb.green ellipse { fill: #65ed85; filter: drop-shadow(0 0 7px #65ed85); }
 
 .skyline {
   position: fixed;
@@ -32,8 +58,8 @@ body {
   background:
     repeating-linear-gradient(90deg, transparent 0 7px, rgba(255, 255, 255, var(--windows)) 7px 10px),
     repeating-linear-gradient(0deg, transparent 0 10px, rgba(255, 255, 255, 0.35) 10px 12px),
-    #183b2b;
-  border: 2px solid rgba(8, 40, 27, 0.8);
+    #10233f;
+  border: 2px solid rgba(5, 15, 34, 0.8);
   border-bottom: 0;
   box-shadow: 0 -8px 18px rgba(0, 0, 0, 0.12);
 }
@@ -46,8 +72,8 @@ body {
   width: 42%;
   height: 18%;
   transform: translateX(-50%);
-  background: #183b2b;
-  border: 2px solid rgba(8, 40, 27, 0.8);
+  background: #10233f;
+  border: 2px solid rgba(5, 15, 34, 0.8);
   border-bottom: 0;
 }
 
@@ -65,7 +91,7 @@ body {
   width: 2px;
   height: 55px;
   transform: translateX(-50%);
-  background: #183b2b;
+  background: #10233f;
 }
 
 .chrysler {
@@ -111,13 +137,17 @@ body {
 h1 {
   position: relative;
   z-index: 2;
-  margin: 0;
-  padding: 0 16px;
+  align-self: start;
+  justify-self: center;
+  margin: clamp(8rem, 18vh, 12rem) 16px 0;
+  padding: 0.18em 0.32em 0.22em;
   font-size: clamp(2rem, 8vw, 4.5rem);
   font-weight: 500;
   letter-spacing: -0.02em;
   text-align: center;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+  background: rgba(4, 14, 32, 0.48);
+  border-radius: 0.16em;
 }
 
 .fork-me {
