@@ -8,105 +8,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&display=swap" rel="stylesheet">
-  <style>
-    :root { --bg: #2e8b57; --ink: #ffffff; }
-    @media (prefers-color-scheme: dark) { :root { --bg: #2e8b57; --ink: #ffffff; } }
-    html, body { height: 100%; margin: 0; }
-    body {
-      display: grid;
-      place-items: center;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: "Fraunces", Georgia, serif;
-    }
-    .snow {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      overflow: hidden;
-      pointer-events: none;
-    }
-    .snowflake {
-      position: absolute;
-      top: -10px;
-      width: var(--size);
-      height: var(--size);
-      border-radius: 50%;
-      background: #fff;
-      opacity: var(--opacity);
-      animation: fall var(--duration) linear var(--delay) infinite;
-      box-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
-    }
-    @keyframes fall {
-      from { transform: translate3d(0, -10vh, 0); }
-      to { transform: translate3d(var(--drift), 110vh, 0); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .snowflake { animation: none; }
-    }
-    h1 {
-      margin: 0;
-      padding: 0 16px;
-      font-size: clamp(2rem, 8vw, 4.5rem);
-      font-weight: 500;
-      letter-spacing: -0.02em;
-      text-align: center;
-      position: relative;
-      z-index: 2;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-    }
-    .fork-me {
-      position: fixed;
-      top: 0;
-      right: 0;
-      width: 170px;
-      height: 170px;
-      overflow: hidden;
-      z-index: 10;
-    }
-    .fork-me a {
-      position: absolute;
-      top: 55px;
-      right: -60px;
-      width: 260px;
-      padding: 7px 0;
-      transform: rotate(45deg);
-      background: #c0262d;
-      color: #fff;
-      font: 600 13px/1.2 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-      letter-spacing: 0.02em;
-      text-align: center;
-      text-decoration: none;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
-      border-top: 1px dashed rgba(255, 255, 255, 0.6);
-      border-bottom: 1px dashed rgba(255, 255, 255, 0.6);
-      outline-offset: -4px;
-    }
-    .fork-me a:hover { background: #a11d23; }
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="snow" id="snow" aria-hidden="true"></div>
   <div class="fork-me"><a id="fork-me" href="https://github.com/dmil/holiday-site/fork">Fork me on GitHub</a></div>
   <h1>Valeria's holiday site ☃️</h1>
-  <script>
-    const snow = document.getElementById('snow');
-    for (let i = 0; i < 70; i++) {
-      const flake = document.createElement('span');
-      flake.className = 'snowflake';
-      flake.style.left = `${Math.random() * 100}%`;
-      flake.style.setProperty('--size', `${3 + Math.random() * 7}px`);
-      flake.style.setProperty('--opacity', `${0.55 + Math.random() * 0.45}`);
-      flake.style.setProperty('--duration', `${6 + Math.random() * 9}s`);
-      flake.style.setProperty('--delay', `${-Math.random() * 15}s`);
-      flake.style.setProperty('--drift', `${-60 + Math.random() * 120}px`);
-      snow.appendChild(flake);
-    }
-
-    // On <user>.github.io/<repo>/, fork this copy so forks of forks join the tree too.
-    const m = location.hostname.match(/^([^.]+)\.github\.io$/i);
-    const repo = location.pathname.split('/').filter(Boolean)[0];
-    if (m && repo) document.getElementById('fork-me').href = `https://github.com/${m[1]}/${repo}/fork`;
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
