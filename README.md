@@ -1,6 +1,6 @@
 # my holiday site ☃️
 
-This site is an ornament on the [holiday tree](https://dmil.github.io/holiday-season/).
+This site is an ornament on the [holiday tree](https://data4news.com/holiday-season/).
 Fork it to hang your own.
 
 ## Hang your ornament
